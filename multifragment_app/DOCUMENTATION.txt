@@ -1,0 +1,23 @@
+Implementation notes
+--------------------
+- SharedPreferences filename: "user_prefs"
+- Keys used: username, email, password, notifications
+- Saving: in SettingsFragment.savePreferences() we validate input then call
+  SharedPreferences.Editor.putString/putBoolean and apply() to persist.
+- Loading: both SettingsFragment.loadPreferences() (to fill the form) and
+  ProfileFragment.loadPreferences() (to show the saved values) read values using
+  getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).
+- Clearing/reset: SettingsFragment.clearPreferences() calls editor.clear() and apply().
+
+Validation
+----------
+- Username required (non-empty)
+- Email must contain '@'
+- Password minimum length 4 characters
+
+Challenges & solutions
+----------------------
+- Keeping ProfileFragment updated: we call loadPreferences() in onResume() so whenever
+  the fragment becomes visible again it reloads fresh values.
+- App restart persistence: SharedPreferences persists across app restarts automatically.
+
